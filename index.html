@@ -1,0 +1,1147 @@
+<!DOCTYPE html>
+
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Психолог — Имя Фамилия</title><!-- ЗАМЕНИТЕ: заголовок вкладки -->
+<style>
+  /* ============================================================
+     ЦВЕТА И ШРИФТЫ — меняйте здесь
+     ============================================================ */
+  :root {
+    --sand:    #f5f0e8;
+    --cream:   #faf8f4;
+    --moss:    #4a6741;
+    --moss-l:  #6b9161;
+    --text:    #2c2c2c;
+    --muted:   #7a7a72;
+    --accent:  #8b6f47;
+    --border:  #ddd8ce;
+    --radius:  12px;
+  }
+
+/* Google Fonts — единственный внешний запрос, только шрифты */
+@import url(‘https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Jost:wght@300;400;500&display=swap’);
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; }
+
+body {
+font-family: ‘Jost’, sans-serif;
+font-weight: 300;
+background: var(–cream);
+color: var(–text);
+line-height: 1.7;
+font-size: 16px;
+}
+
+h1, h2, h3 {
+font-family: ‘Cormorant Garamond’, serif;
+font-weight: 600;
+line-height: 1.25;
+}
+
+/* ============================================================
+НАВИГАЦИЯ
+============================================================ */
+nav {
+position: fixed;
+top: 0; left: 0; right: 0;
+z-index: 100;
+background: rgba(250,248,244,0.92);
+backdrop-filter: blur(8px);
+border-bottom: 1px solid var(–border);
+padding: 0 24px;
+height: 60px;
+display: flex;
+align-items: center;
+justify-content: space-between;
+}
+
+.nav-logo {
+font-family: ‘Cormorant Garamond’, serif;
+font-size: 1.15rem;
+color: var(–moss);
+text-decoration: none;
+letter-spacing: 0.03em;
+}
+
+.nav-links {
+display: flex;
+gap: 32px;
+list-style: none;
+}
+
+.nav-links a {
+text-decoration: none;
+color: var(–muted);
+font-size: 0.85rem;
+font-weight: 400;
+letter-spacing: 0.04em;
+text-transform: uppercase;
+transition: color .2s;
+}
+.nav-links a:hover { color: var(–moss); }
+
+/* бургер */
+.burger {
+display: none;
+flex-direction: column;
+gap: 5px;
+cursor: pointer;
+background: none;
+border: none;
+padding: 4px;
+}
+.burger span {
+display: block;
+width: 24px; height: 2px;
+background: var(–text);
+transition: .3s;
+border-radius: 2px;
+}
+
+.mobile-menu {
+display: none;
+position: fixed;
+top: 60px; left: 0; right: 0;
+background: var(–cream);
+border-bottom: 1px solid var(–border);
+z-index: 99;
+padding: 16px 24px 24px;
+flex-direction: column;
+gap: 20px;
+}
+.mobile-menu a {
+text-decoration: none;
+color: var(–text);
+font-size: 1rem;
+padding: 6px 0;
+border-bottom: 1px solid var(–border);
+}
+.mobile-menu.open { display: flex; }
+
+/* ============================================================
+ОБЩИЕ СЕКЦИИ
+============================================================ */
+section { padding: 96px 24px; }
+section:nth-child(even) { background: var(–sand); }
+
+.container {
+max-width: 860px;
+margin: 0 auto;
+}
+
+.section-label {
+font-size: 0.75rem;
+font-weight: 500;
+letter-spacing: 0.12em;
+text-transform: uppercase;
+color: var(–moss);
+margin-bottom: 12px;
+}
+
+.section-title {
+font-size: clamp(2rem, 5vw, 3rem);
+color: var(–text);
+margin-bottom: 32px;
+}
+
+/* ============================================================
+HERO
+============================================================ */
+#hero {
+padding-top: 140px;
+padding-bottom: 100px;
+background: var(–cream);
+position: relative;
+overflow: hidden;
+}
+
+#hero::before {
+content: ‘’;
+position: absolute;
+top: -80px; right: -120px;
+width: 480px; height: 480px;
+border-radius: 50%;
+background: radial-gradient(circle, rgba(74,103,65,0.07) 0%, transparent 70%);
+pointer-events: none;
+}
+
+.hero-inner {
+max-width: 860px;
+margin: 0 auto;
+display: grid;
+grid-template-columns: 1fr 280px;
+gap: 60px;
+align-items: center;
+}
+
+.hero-tagline {
+font-size: 0.8rem;
+letter-spacing: 0.14em;
+text-transform: uppercase;
+color: var(–moss);
+margin-bottom: 16px;
+font-weight: 500;
+}
+
+.hero-title {
+font-size: clamp(2.4rem, 6vw, 3.8rem);
+margin-bottom: 24px;
+color: var(–text);
+}
+
+.hero-title em {
+font-style: italic;
+color: var(–moss);
+}
+
+.hero-desc {
+font-size: 1.05rem;
+color: var(–muted);
+max-width: 480px;
+margin-bottom: 40px;
+line-height: 1.8;
+}
+
+.btn {
+display: inline-block;
+padding: 14px 32px;
+border-radius: var(–radius);
+font-family: ‘Jost’, sans-serif;
+font-size: 0.9rem;
+font-weight: 500;
+letter-spacing: 0.04em;
+cursor: pointer;
+transition: transform .15s, box-shadow .15s;
+text-decoration: none;
+border: none;
+}
+.btn:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(0,0,0,.1); }
+.btn:active { transform: translateY(0); }
+
+.btn-primary {
+background: var(–moss);
+color: #fff;
+}
+.btn-outline {
+background: transparent;
+color: var(–moss);
+border: 1.5px solid var(–moss);
+}
+
+.hero-photo {
+width: 100%;
+aspect-ratio: 3/4;
+border-radius: 120px 120px 16px 16px;
+background: var(–border);
+overflow: hidden;
+position: relative;
+flex-shrink: 0;
+}
+
+.hero-photo img {
+width: 100%; height: 100%;
+object-fit: cover;
+display: block;
+}
+
+/* placeholder если нет фото */
+.hero-photo-placeholder {
+width: 100%; height: 100%;
+display: flex;
+flex-direction: column;
+align-items: center;
+justify-content: center;
+background: linear-gradient(160deg, #d8e5d4 0%, #c9d9c5 100%);
+color: var(–moss);
+font-size: 0.8rem;
+text-align: center;
+gap: 8px;
+padding: 20px;
+}
+.hero-photo-placeholder svg { opacity: 0.4; }
+
+/* ============================================================
+ОБО МНЕ
+============================================================ */
+.about-grid {
+display: grid;
+grid-template-columns: 1fr 1fr;
+gap: 48px 60px;
+margin-top: 8px;
+}
+
+.about-text { grid-column: 1 / -1; }
+.about-text p { color: var(–muted); font-size: 1.05rem; margin-bottom: 16px; }
+.about-text p:last-child { margin-bottom: 0; }
+
+.facts {
+grid-column: 1 / -1;
+display: flex;
+gap: 16px;
+flex-wrap: wrap;
+margin-top: 8px;
+}
+
+.fact-chip {
+background: var(–cream);
+border: 1px solid var(–border);
+border-radius: 100px;
+padding: 8px 18px;
+font-size: 0.85rem;
+color: var(–text);
+}
+
+/* ============================================================
+С КЕМ Я РАБОТАЮ
+============================================================ */
+.cards {
+display: grid;
+grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+gap: 20px;
+margin-top: 8px;
+}
+
+.card {
+background: var(–cream);
+border: 1px solid var(–border);
+border-radius: var(–radius);
+padding: 28px 24px;
+}
+
+.card-icon {
+width: 44px; height: 44px;
+border-radius: 10px;
+background: rgba(74,103,65,0.1);
+display: flex; align-items: center; justify-content: center;
+margin-bottom: 16px;
+font-size: 1.3rem;
+}
+
+.card h3 {
+font-size: 1.15rem;
+margin-bottom: 8px;
+}
+
+.card p { font-size: 0.9rem; color: var(–muted); }
+
+/* ============================================================
+КАК Я РАБОТАЮ
+============================================================ */
+.steps {
+margin-top: 8px;
+display: flex;
+flex-direction: column;
+gap: 0;
+}
+
+.step {
+display: grid;
+grid-template-columns: 52px 1fr;
+gap: 0 24px;
+padding: 28px 0;
+border-bottom: 1px solid var(–border);
+position: relative;
+}
+.step:last-child { border-bottom: none; }
+
+.step-num {
+font-family: ‘Cormorant Garamond’, serif;
+font-size: 2rem;
+color: var(–moss-l);
+line-height: 1;
+padding-top: 4px;
+}
+
+.step-body h3 { font-size: 1.2rem; margin-bottom: 8px; }
+.step-body p { font-size: 0.95rem; color: var(–muted); }
+
+/* ============================================================
+ОНЛАЙН-ТЕСТ — кнопка-заглушка
+============================================================ */
+#test {
+text-align: center;
+}
+
+.test-intro p {
+color: var(–muted);
+font-size: 1.05rem;
+max-width: 560px;
+margin: 0 auto 32px;
+}
+
+/* ============================================================
+МОДАЛЬНОЕ ОКНО ТЕСТА
+============================================================ */
+.modal-overlay {
+display: none;
+position: fixed;
+inset: 0;
+background: rgba(44,44,44,0.55);
+backdrop-filter: blur(4px);
+z-index: 200;
+align-items: center;
+justify-content: center;
+padding: 20px;
+}
+.modal-overlay.open { display: flex; }
+
+.modal {
+background: var(–cream);
+border-radius: 20px;
+max-width: 640px;
+width: 100%;
+max-height: 90vh;
+overflow-y: auto;
+padding: 48px 40px;
+position: relative;
+box-shadow: 0 24px 80px rgba(0,0,0,.18);
+}
+
+.modal-close {
+position: absolute;
+top: 18px; right: 18px;
+background: var(–sand);
+border: none;
+border-radius: 50%;
+width: 36px; height: 36px;
+font-size: 1.1rem;
+cursor: pointer;
+display: flex; align-items: center; justify-content: center;
+color: var(–muted);
+transition: background .2s;
+}
+.modal-close:hover { background: var(–border); }
+
+/* экраны теста */
+.test-screen { display: none; }
+.test-screen.active { display: block; }
+
+/* прогресс */
+.progress-bar-wrap {
+height: 4px;
+background: var(–border);
+border-radius: 2px;
+margin-bottom: 32px;
+overflow: hidden;
+}
+.progress-bar-fill {
+height: 100%;
+background: var(–moss);
+border-radius: 2px;
+transition: width .35s ease;
+}
+
+.q-label {
+font-size: 0.75rem;
+letter-spacing: 0.1em;
+text-transform: uppercase;
+color: var(–muted);
+margin-bottom: 10px;
+}
+
+.q-text {
+font-family: ‘Cormorant Garamond’, serif;
+font-size: 1.6rem;
+line-height: 1.35;
+margin-bottom: 28px;
+}
+
+.answers {
+display: flex;
+flex-direction: column;
+gap: 12px;
+}
+
+.answer-btn {
+background: var(–sand);
+border: 1.5px solid var(–border);
+border-radius: var(–radius);
+padding: 14px 20px;
+text-align: left;
+font-family: ‘Jost’, sans-serif;
+font-size: 0.95rem;
+font-weight: 300;
+cursor: pointer;
+transition: border-color .2s, background .2s;
+line-height: 1.5;
+color: var(–text);
+}
+.answer-btn:hover {
+border-color: var(–moss);
+background: rgba(74,103,65,0.06);
+}
+
+/* результат */
+.result-icon {
+font-size: 3rem;
+margin-bottom: 16px;
+}
+
+.result-title {
+font-family: ‘Cormorant Garamond’, serif;
+font-size: 2rem;
+margin-bottom: 16px;
+color: var(–moss);
+}
+
+.result-text {
+font-size: 1rem;
+color: var(–muted);
+line-height: 1.8;
+margin-bottom: 32px;
+}
+
+.result-cta {
+background: var(–sand);
+border: 1px solid var(–border);
+border-radius: var(–radius);
+padding: 20px 24px;
+margin-bottom: 28px;
+font-size: 0.95rem;
+}
+
+.result-cta strong { display: block; margin-bottom: 6px; color: var(–text); }
+
+/* ============================================================
+КОНТАКТЫ
+============================================================ */
+.contact-grid {
+display: grid;
+grid-template-columns: 1fr 1fr;
+gap: 40px;
+align-items: start;
+}
+
+.contact-info h3 {
+font-size: 1.4rem;
+margin-bottom: 20px;
+}
+
+.contact-item {
+display: flex;
+gap: 12px;
+align-items: flex-start;
+margin-bottom: 16px;
+font-size: 0.95rem;
+color: var(–muted);
+}
+
+.contact-item-icon {
+flex-shrink: 0;
+width: 36px; height: 36px;
+border-radius: 8px;
+background: rgba(74,103,65,0.1);
+display: flex; align-items: center; justify-content: center;
+font-size: 1rem;
+margin-top: 2px;
+}
+
+.contact-form-wrap {
+background: var(–sand);
+border: 1px solid var(–border);
+border-radius: 16px;
+padding: 32px;
+}
+
+.contact-form-wrap h3 { font-size: 1.3rem; margin-bottom: 20px; }
+
+.form-group { margin-bottom: 16px; }
+.form-group label {
+display: block;
+font-size: 0.8rem;
+letter-spacing: 0.05em;
+text-transform: uppercase;
+color: var(–muted);
+margin-bottom: 6px;
+}
+.form-group input,
+.form-group textarea {
+width: 100%;
+background: var(–cream);
+border: 1.5px solid var(–border);
+border-radius: 8px;
+padding: 12px 14px;
+font-family: ‘Jost’, sans-serif;
+font-size: 0.95rem;
+font-weight: 300;
+color: var(–text);
+transition: border-color .2s;
+resize: vertical;
+}
+.form-group input:focus,
+.form-group textarea:focus {
+outline: none;
+border-color: var(–moss);
+}
+
+.form-note {
+font-size: 0.78rem;
+color: var(–muted);
+margin-top: 12px;
+line-height: 1.6;
+}
+
+/* ============================================================
+ФУТЕР
+============================================================ */
+footer {
+background: var(–text);
+color: rgba(255,255,255,.45);
+text-align: center;
+padding: 28px 24px;
+font-size: 0.82rem;
+letter-spacing: 0.04em;
+}
+
+/* ============================================================
+АДАПТИВ
+============================================================ */
+@media (max-width: 700px) {
+nav { padding: 0 16px; }
+.nav-links { display: none; }
+.burger { display: flex; }
+
+```
+.hero-inner {
+  grid-template-columns: 1fr;
+}
+.hero-photo {
+  order: -1;
+  width: 200px;
+  aspect-ratio: 1/1;
+  border-radius: 50%;
+  margin: 0 auto;
+}
+
+.about-grid, .contact-grid {
+  grid-template-columns: 1fr;
+}
+
+.modal { padding: 36px 24px 32px; }
+
+section { padding: 72px 16px; }
+```
+
+}
+
+@media (max-width: 480px) {
+.step { grid-template-columns: 36px 1fr; gap: 0 16px; }
+}
+</style>
+
+</head>
+<body>
+
+<!-- НАВИГАЦИЯ -->
+
+<nav>
+  <!-- ЗАМЕНИТЕ: ваше имя -->
+  <a href="#hero" class="nav-logo">Имя Фамилия</a>
+  <ul class="nav-links">
+    <li><a href="#about">Обо мне</a></li>
+    <li><a href="#clients">С кем работаю</a></li>
+    <li><a href="#how">Как работаю</a></li>
+    <li><a href="#test">Тест</a></li>
+    <li><a href="#contact">Контакты</a></li>
+  </ul>
+  <button class="burger" id="burgerBtn" aria-label="Меню">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#about" class="mobile-link">Обо мне</a>
+  <a href="#clients" class="mobile-link">С кем работаю</a>
+  <a href="#how" class="mobile-link">Как работаю</a>
+  <a href="#test" class="mobile-link">Тест</a>
+  <a href="#contact" class="mobile-link">Контакты</a>
+</div>
+
+<!-- ============================================================
+     HERO
+     ============================================================ -->
+
+<section id="hero">
+  <div class="hero-inner">
+    <div class="hero-content">
+      <!-- ЗАМЕНИТЕ: подзаголовок -->
+      <p class="hero-tagline">Психолог · Психоаналитик</p>
+      <!-- ЗАМЕНИТЕ: заголовок -->
+      <h1 class="hero-title">Пространство,<br>где можно быть <em>собой</em></h1>
+      <!-- ЗАМЕНИТЕ: короткое описание -->
+      <p class="hero-desc">Помогаю справляться с тревогой, кризисами и трудностями в отношениях. Работаю онлайн и в Москве.</p>
+      <div style="display:flex;gap:14px;flex-wrap:wrap;">
+        <a href="#contact" class="btn btn-primary">Записаться на встречу</a>
+        <a href="#test" class="btn btn-outline">Пройти тест</a>
+      </div>
+    </div>
+    <!-- ФОТО: замените src на путь к вашему фото -->
+    <div class="hero-photo">
+      <!-- Если фото нет, будет placeholder. Когда добавите фото — раскомментируйте img и удалите placeholder-div -->
+      <!-- <img src="photo.jpg" alt="Фото психолога"> -->
+      <div class="hero-photo-placeholder">
+        <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/></svg>
+        <span>Ваше фото</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     ОБО МНЕ
+     ============================================================ -->
+
+<section id="about">
+  <div class="container">
+    <p class="section-label">Обо мне</p>
+    <!-- ЗАМЕНИТЕ: ваше имя -->
+    <h2 class="section-title">Имя Фамилия</h2>
+    <div class="about-text">
+      <!-- ЗАМЕНИТЕ: текст о себе -->
+      <p>Психолог, психоаналитик, работаю с 2012 года. Провела более 5 000 часов личной терапии, прошла длительный курс личного анализа и клинического обучения.</p>
+      <p>Специализируюсь на работе с тревогой, депрессией, сложностями в отношениях и экзистенциальными кризисами. Работаю в психоаналитическом подходе: медленно, глубоко, внимательно.</p>
+    </div>
+    <!-- ЗАМЕНИТЕ: факты / регалии -->
+    <div class="facts">
+      <span class="fact-chip">🎓 МГУ, факультет психологии</span>
+      <span class="fact-chip">📜 Европейская ассоциация психотерапии</span>
+      <span class="fact-chip">🕐 10+ лет практики</span>
+      <span class="fact-chip">💬 Онлайн и очно</span>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     С КЕМ Я РАБОТАЮ
+     ============================================================ -->
+
+<section id="clients">
+  <div class="container">
+    <p class="section-label">С кем я работаю</p>
+    <h2 class="section-title">Темы и запросы</h2>
+    <!-- ЗАМЕНИТЕ: карточки с темами -->
+    <div class="cards">
+      <div class="card">
+        <div class="card-icon">😰</div>
+        <h3>Тревога и стресс</h3>
+        <p>Панические атаки, навязчивые мысли, хроническое напряжение и страхи.</p>
+      </div>
+      <div class="card">
+        <div class="card-icon">💔</div>
+        <h3>Отношения</h3>
+        <p>Конфликты в паре, одиночество, трудности с близостью, расставания.</p>
+      </div>
+      <div class="card">
+        <div class="card-icon">🌧</div>
+        <h3>Депрессия</h3>
+        <p>Упадок сил, апатия, ощущение пустоты, нежелание жить как прежде.</p>
+      </div>
+      <div class="card">
+        <div class="card-icon">🔍</div>
+        <h3>Самопонимание</h3>
+        <p>Вопросы идентичности, смысла, своего места в жизни и профессии.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     КАК Я РАБОТАЮ
+     ============================================================ -->
+
+<section id="how">
+  <div class="container">
+    <p class="section-label">Как я работаю</p>
+    <h2 class="section-title">Формат и процесс</h2>
+    <!-- ЗАМЕНИТЕ: шаги -->
+    <div class="steps">
+      <div class="step">
+        <div class="step-num">01</div>
+        <div class="step-body">
+          <h3>Первая встреча</h3>
+          <p>Знакомимся, вы рассказываете о своём запросе. Я отвечаю на вопросы о формате работы. Это бесплатно и ни к чему не обязывает.</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">02</div>
+        <div class="step-body">
+          <h3>Регулярные сессии</h3>
+          <p>Встречаемся раз в неделю по 50 минут — онлайн через видеозвонок или очно. Постоянное время создаёт ритм и безопасность.</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">03</div>
+        <div class="step-body">
+          <h3>Совместная работа</h3>
+          <p>Мы исследуем ваши переживания в диалоге. Нет домашних заданий и готовых советов — только живой процесс понимания.</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">04</div>
+        <div class="step-body">
+          <h3>Результат</h3>
+          <p>Постепенно становится легче справляться с трудностями, меняется отношение к себе и другим людям.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     ОНЛАЙН-ТЕСТ
+     ============================================================ -->
+
+<section id="test">
+  <div class="container test-intro">
+    <p class="section-label">Самодиагностика</p>
+    <!-- ЗАМЕНИТЕ: название теста -->
+    <h2 class="section-title">Как вы себя чувствуете?</h2>
+    <!-- ЗАМЕНИТЕ: пояснение к тесту -->
+    <p>Короткий тест поможет лучше понять своё состояние прямо сейчас. Никакие данные не сохраняются и никуда не передаются.</p>
+    <button class="btn btn-primary" id="startTestBtn">Пройти тест</button>
+  </div>
+</section>
+
+<!-- ============================================================
+     КОНТАКТЫ
+     ============================================================ -->
+
+<section id="contact">
+  <div class="container">
+    <p class="section-label">Контакты</p>
+    <h2 class="section-title">Записаться на встречу</h2>
+    <div class="contact-grid">
+      <div class="contact-info">
+        <h3>Свяжитесь со мной</h3>
+        <!-- ЗАМЕНИТЕ: контактные данные -->
+        <div class="contact-item">
+          <div class="contact-item-icon">📧</div>
+          <div>
+            <strong>Email</strong>
+            <!-- ЗАМЕНИТЕ -->
+            <div><a href="mailto:email@example.com" style="color:var(--muted)">email@example.com</a></div>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-item-icon">📱</div>
+          <div>
+            <strong>Телефон</strong>
+            <!-- ЗАМЕНИТЕ -->
+            <div><a href="tel:+70000000000" style="color:var(--muted)">+7 000 000-00-00</a></div>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-item-icon">📍</div>
+          <div>
+            <strong>Адрес</strong>
+            <!-- ЗАМЕНИТЕ или удалите -->
+            <div>Москва, ул. Примерная, 1</div>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-item-icon">🕐</div>
+          <div>
+            <strong>Режим работы</strong>
+            <!-- ЗАМЕНИТЕ -->
+            <div>Пн–Пт, 10:00–20:00</div>
+          </div>
+        </div>
+      </div>
+
+```
+  <div class="contact-form-wrap">
+    <h3>Оставить заявку</h3>
+    <!-- Форма: замените action на ваш обработчик (email-сервис, formspree.io и т.п.) -->
+    <form id="contactForm" onsubmit="handleFormSubmit(event)">
+      <div class="form-group">
+        <label>Ваше имя</label>
+        <input type="text" name="name" placeholder="Как к вам обращаться?" required>
+      </div>
+      <div class="form-group">
+        <label>Email или телефон</label>
+        <input type="text" name="contact" placeholder="Как с вами связаться?" required>
+      </div>
+      <div class="form-group">
+        <label>Сообщение (необязательно)</label>
+        <textarea name="message" rows="3" placeholder="Коротко о запросе или удобном времени"></textarea>
+      </div>
+      <button type="submit" class="btn btn-primary" style="width:100%">Отправить</button>
+      <p class="form-note">Отвечу в течение дня. Данные из формы хранятся только у вас на устройстве до отправки.</p>
+    </form>
+    <div id="formSuccess" style="display:none;text-align:center;padding:20px 0;">
+      <div style="font-size:2rem;margin-bottom:12px;">✅</div>
+      <p style="color:var(--moss);font-size:1.05rem">Заявка отправлена! Свяжусь с вами в ближайшее время.</p>
+    </div>
+  </div>
+</div>
+```
+
+  </div>
+</section>
+
+<!-- ============================================================
+     ФУТЕР
+     ============================================================ -->
+
+<footer>
+  <!-- ЗАМЕНИТЕ: ваше имя и год -->
+  <p>© 2025 Имя Фамилия · Психолог. Сайт не является публичной офертой.</p>
+</footer>
+
+<!-- ============================================================
+     МОДАЛЬНОЕ ОКНО ТЕСТА
+     ============================================================ -->
+
+<div class="modal-overlay" id="testModal">
+  <div class="modal" role="dialog" aria-modal="true" aria-label="Онлайн-тест">
+    <button class="modal-close" id="closeModalBtn" aria-label="Закрыть">✕</button>
+
+```
+<!-- Экран: старт -->
+<div class="test-screen active" id="screen-start">
+  <p class="section-label">Онлайн-тест</p>
+  <!-- ЗАМЕНИТЕ: название и описание теста -->
+  <h2 style="font-family:'Cormorant Garamond',serif;font-size:2rem;margin-bottom:16px">Как вы себя чувствуете?</h2>
+  <p style="color:var(--muted);margin-bottom:32px;line-height:1.8">
+    <!-- ЗАМЕНИТЕ -->
+    Ответьте на несколько коротких вопросов — они помогут вам лучше понять своё эмоциональное состояние прямо сейчас. Тест занимает около 2 минут.
+  </p>
+  <button class="btn btn-primary" id="beginTestBtn">Начать</button>
+</div>
+
+<!-- Экран: вопрос -->
+<div class="test-screen" id="screen-question">
+  <div class="progress-bar-wrap">
+    <div class="progress-bar-fill" id="progressFill" style="width:0%"></div>
+  </div>
+  <p class="q-label" id="qLabel">Вопрос 1 из 5</p>
+  <p class="q-text" id="qText"></p>
+  <div class="answers" id="answersContainer"></div>
+</div>
+
+<!-- Экран: результат -->
+<div class="test-screen" id="screen-result">
+  <div class="result-icon" id="resultIcon"></div>
+  <div class="result-title" id="resultTitle"></div>
+  <div class="result-text" id="resultText"></div>
+  <div class="result-cta" id="resultCta"></div>
+  <div style="display:flex;gap:12px;flex-wrap:wrap;">
+    <button class="btn btn-primary" onclick="document.querySelector('#testModal').classList.remove('open');document.querySelector('#contact').scrollIntoView({behavior:'smooth'})">Записаться на встречу</button>
+    <button class="btn btn-outline" id="retakeBtn">Пройти заново</button>
+  </div>
+</div>
+```
+
+  </div>
+</div>
+
+<!-- ============================================================
+     СКРИПТ ТЕСТА — РЕДАКТИРУЙТЕ ЭТОТ РАЗДЕЛ
+     ============================================================
+
+  КАК НАСТРОИТЬ ТЕСТ:
+  1. В массиве QUESTIONS замените тексты вопросов (text) и варианты ответов (answers).
+     Каждый ответ имеет "score" — число от 1 до 4 (или любое другое, как вам нужно).
+     Итоговый результат считается как сумма всех score.
+
+  2. В массиве RESULTS задайте диапазоны (min/max) итоговых баллов
+     и тексты результатов (icon, title, text, cta).
+
+  3. Количество вопросов — любое, просто добавляйте/убирайте объекты в QUESTIONS.
+
+     ============================================================ -->
+
+<script>
+// ================================================================
+// ВОПРОСЫ — замените на свои
+// ================================================================
+const QUESTIONS = [
+  {
+    text: "Как часто за последние 2 недели вы чувствовали тревогу или беспокойство?",
+    answers: [
+      { label: "Почти никогда", score: 1 },
+      { label: "Иногда, это не мешало жизни", score: 2 },
+      { label: "Достаточно часто, это ощутимо", score: 3 },
+      { label: "Почти всё время, трудно справляться", score: 4 }
+    ]
+  },
+  {
+    text: "Насколько легко вам удаётся радоваться повседневным вещам?",
+    answers: [
+      { label: "Легко — многое приносит удовольствие", score: 1 },
+      { label: "Бывает по-разному", score: 2 },
+      { label: "Труднее, чем раньше", score: 3 },
+      { label: "Практически ничего не радует", score: 4 }
+    ]
+  },
+  {
+    text: "Как вы оцениваете качество своего сна в последнее время?",
+    answers: [
+      { label: "Хорошо сплю и высыпаюсь", score: 1 },
+      { label: "Иногда трудно заснуть", score: 2 },
+      { label: "Часто просыпаюсь или сплю слишком мало", score: 3 },
+      { label: "Сон очень нарушен", score: 4 }
+    ]
+  },
+  {
+    text: "Есть ли у вас ощущение поддержки со стороны близких людей?",
+    answers: [
+      { label: "Да, чувствую себя в кругу людей", score: 1 },
+      { label: "Скорее да, хотя иногда одиноко", score: 2 },
+      { label: "Мне не хватает понимания", score: 3 },
+      { label: "Чувствую себя очень одиноко", score: 4 }
+    ]
+  },
+  {
+    text: "Как вы оцениваете своё общее состояние прямо сейчас?",
+    answers: [
+      { label: "Чувствую себя хорошо", score: 1 },
+      { label: "Удовлетворительно, но есть напряжение", score: 2 },
+      { label: "Скорее плохо, нужна помощь", score: 3 },
+      { label: "Мне сейчас очень тяжело", score: 4 }
+    ]
+  }
+];
+
+// ================================================================
+// РЕЗУЛЬТАТЫ — замените тексты на свои
+// Диапазон: min/max — сумма баллов по всем вопросам
+// ================================================================
+const RESULTS = [
+  {
+    min: 5, max: 8,
+    icon: "🌿",
+    title: "Вы в устойчивом состоянии",
+    text: "Судя по вашим ответам, вы справляетесь с жизнью достаточно хорошо. Это не значит, что всё идеально — но у вас есть внутренние ресурсы. Иногда полезно поговорить с психологом просто для того, чтобы лучше понять себя.",
+    cta: "<strong>Что можно сделать:</strong> Если вы любопытны к себе или хотите разобраться в каком-то конкретном вопросе — первая встреча ни к чему не обязывает."
+  },
+  {
+    min: 9, max: 13,
+    icon: "☁️",
+    title: "Есть напряжение, стоит обратить внимание",
+    text: "Ваши ответы говорят о том, что вы испытываете заметную нагрузку. Это нормально — жизнь бывает трудной. Но когда напряжение накапливается, с ним становится сложнее справляться в одиночку.",
+    cta: "<strong>Что можно сделать:</strong> Поговорить с психологом — это не значит, что «всё плохо». Это значит, что вы берёте себя в союзники."
+  },
+  {
+    min: 14, max: 20,
+    icon: "🌧",
+    title: "Вам сейчас непросто",
+    text: "Судя по ответам, вы переживаете трудный период. Чувства, которые вы описываете, реальны и заслуживают внимания. Важно не оставаться с этим один на один.",
+    cta: "<strong>Что я рекомендую:</strong> Свяжитесь со мной — мы можем провести первую встречу, чтобы понять, чем я могу помочь. Вы не должны справляться в одиночку."
+  }
+];
+
+// ================================================================
+// ЛОГИКА ТЕСТА — не нужно менять
+// ================================================================
+let currentQ = 0;
+let scores = [];
+
+function openModal() {
+  document.getElementById('testModal').classList.add('open');
+  document.body.style.overflow = 'hidden';
+  resetTest();
+}
+
+function closeModal() {
+  document.getElementById('testModal').classList.remove('open');
+  document.body.style.overflow = '';
+}
+
+function resetTest() {
+  currentQ = 0;
+  scores = [];
+  showScreen('screen-start');
+}
+
+function showScreen(id) {
+  document.querySelectorAll('.test-screen').forEach(s => s.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+}
+
+function renderQuestion() {
+  const q = QUESTIONS[currentQ];
+  const total = QUESTIONS.length;
+  document.getElementById('qLabel').textContent = `Вопрос ${currentQ + 1} из ${total}`;
+  document.getElementById('qText').textContent = q.text;
+  document.getElementById('progressFill').style.width = `${(currentQ / total) * 100}%`;
+
+  const container = document.getElementById('answersContainer');
+  container.innerHTML = '';
+  q.answers.forEach((a, i) => {
+    const btn = document.createElement('button');
+    btn.className = 'answer-btn';
+    btn.textContent = a.label;
+    btn.addEventListener('click', () => handleAnswer(a.score));
+    container.appendChild(btn);
+  });
+
+  showScreen('screen-question');
+}
+
+function handleAnswer(score) {
+  scores.push(score);
+  currentQ++;
+  if (currentQ < QUESTIONS.length) {
+    renderQuestion();
+  } else {
+    showResult();
+  }
+}
+
+function showResult() {
+  const total = scores.reduce((a, b) => a + b, 0);
+  const result = RESULTS.find(r => total >= r.min && total <= r.max) || RESULTS[RESULTS.length - 1];
+
+  document.getElementById('resultIcon').textContent = result.icon;
+  document.getElementById('resultTitle').textContent = result.title;
+  document.getElementById('resultText').textContent = result.text;
+  document.getElementById('resultCta').innerHTML = result.cta;
+  document.getElementById('progressFill').style.width = '100%';
+
+  showScreen('screen-result');
+}
+
+// навешиваем события
+document.getElementById('startTestBtn').addEventListener('click', openModal);
+document.getElementById('beginTestBtn').addEventListener('click', renderQuestion);
+document.getElementById('closeModalBtn').addEventListener('click', closeModal);
+document.getElementById('retakeBtn').addEventListener('click', () => { currentQ = 0; scores = []; renderQuestion(); });
+
+document.getElementById('testModal').addEventListener('click', function(e) {
+  if (e.target === this) closeModal();
+});
+
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape') closeModal();
+});
+
+// бургер меню
+const burgerBtn = document.getElementById('burgerBtn');
+const mobileMenu = document.getElementById('mobileMenu');
+burgerBtn.addEventListener('click', () => {
+  mobileMenu.classList.toggle('open');
+});
+
+document.querySelectorAll('.mobile-link').forEach(link => {
+  link.addEventListener('click', () => mobileMenu.classList.remove('open'));
+});
+
+// форма
+function handleFormSubmit(e) {
+  e.preventDefault();
+  // ЗАМЕНИТЕ: здесь можно добавить отправку на ваш email-сервис
+  // Например: fetch('https://formspree.io/f/YOURCODE', { method:'POST', body: new FormData(e.target) })
+  // Пока просто показываем сообщение об успехе:
+  document.getElementById('contactForm').style.display = 'none';
+  document.getElementById('formSuccess').style.display = 'block';
+}
+</script>
+
+</body>
+</html>
